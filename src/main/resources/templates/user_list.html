@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6" lang="English" data-bs-theme="light">
+
+<div th:replace="~{fragments/head :: head}"></div>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+
+<div class="container-fluid" style="max-width: 900px; margin: 0 auto;">
+    <h2 class="text-center">Users</h2>
+
+    <div th:if="${message != null}" th:class="${'alert alert-' + flashKind + ' alert-dismissible fade show text-center message role=' + 'alert'}" >
+        [[${message}]]
+        <button type="button" class="btn-close btn-sm" data-bs-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true"></span>
+        </button>
+    </div>
+
+    <div th:if="${users.size() > 0}" class="table-responsive-sm">
+        <table class="table table-hover" style="overflow-x:auto;">
+            <thead class="thead-light">
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">firstName</th>
+                <th scope="col">lastName</th>
+                <th scope="col">username</th>
+                <th scope="col">enabled</th>
+                <th scope="col">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="user : ${users}">
+                <th scope="row">[[${user.getId()}]]</th>
+                <td th:text="${user.getFname()}"></td>
+                <td th:text="${user.getLname()}"></td>
+                <td th:text="${user.getUsername()}"></td>
+                <td th:style="'color: ' + ${user.isEnabled() ? 'green' : 'red'}" th:text="${user.isEnabled()}"></td>
+                <td>
+                    <a th:href="@{'/api/v1/users/edit/' + ${user.getId()}}" th:clientID="${user.getId()}" id="btnUpdate" title="Edit this user."
+                       class="fa-regular fa-pen-to-square icon-dark me-1"></a>
+                    <a th:href="@{'/api/v1/users/delete/' + ${user.getId()}}"
+                       th:userID="${user.id}" id="btnDelete" data-bs-toggle="modal"
+                       data-bs-target="#confirmModal" title="Delete this user?" class="fa-regular fa-trash-can icon-dark btn-delete"></a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <!-- Navigation control using Spring Boot paging, bootstrap and Thymeleaf Template features -->
+
+</div>
+
+
+
+<!-- Modal popup to confirm whether record should be deleted or not. -->
+
+<div class="modal fade text-center" id="confirmModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title">Delete Confirmation</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <span id="confirmText"></span>
+            </div>
+
+            <div class="modal-footer">
+                <a type="button" id="yesBtn" class="btn btn-danger">Yes</a>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $(".btn-delete").on("click", function (e) {
+            e.preventDefault();
+            link = $(this);
+
+            userID = link.attr("userID");
+
+            $("#yesBtn").attr("href", link.attr("href"));
+            $("#confirmText").html("Do you want to delete user number \<strong\>" + userID + "\<\/strong\>?");
+            $("#confirmModal").modal();
+        });
+    });
+</script>
+
+
+</body>
+
+</html>

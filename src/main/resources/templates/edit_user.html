@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6" lang="English" data-bs-theme="light">
+<div th:replace="~{fragments/head :: head}"></div>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container py-4">
+  <div class="row">
+    <div class="col-sm-9 col-md-7 col-lg-5 mx-auto">
+      <div class="card border-0 shadow rounded-3 my-5">
+        <div class="card-body p-4 p-sm-5">
+
+          <h5 class="card-title text-center mb-3 fw-light fs-5">Edit User</h5>
+
+          <form th:action="@{/api/v1/register/update}" th:object="${user}" method="post">
+
+            <input type="text" th:field="*{id}" class="col-sm-1 form-control mb-3" id="id" placeholder="id" readonly required style="background-color: lightgray" />
+
+            <div class="col-sm form-floating mb-3 ">
+              <input type="text" th:field="*{fname}" class="form-control" id="fname" placeholder="fname"  />
+              <label for="fname">First Name</label>
+            </div>
+            <div class="col-sm form-floating mb-3 ">
+              <input type="text" th:field="*{lname}" class="form-control" id="lname" placeholder="lname"  />
+              <label for="lname">Last Name</label>
+            </div>
+            <div class="col-sm form-floating mb-3 ">
+              <input type="text" th:field="*{username}" class="form-control" id="username" placeholder="Username"  />
+              <label for="username">Username</label>
+            </div>
+            <div class="col-sm form-floating mb-2 ">
+              <input type="password" th:field="*{password}" class="form-control" id="password" name="pass"
+                     placeholder="Password" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" disabled
+                     title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" />
+              <label for="password">Reset Password</label>
+            </div>
+            <div class="mb-2">
+              <input type="checkbox" name="pass" onclick="enable_text(this.checked)" id="pass" class="medium" />
+              <label for="pass">Enable/Disable</label>
+            </div>
+            <div class="form text-center mb-3 ">
+              <label>Roles:&nbsp;
+                <input type="checkbox" name="roles"
+                       th:each="role : ${allRoles}"
+                       th:text="${role.name} + '&nbsp;' + '&nbsp;'"
+                       th:value="${role.id}"
+                       th:field="*{roles}"
+                />
+              </label>
+            </div>
+            <div class="form text-center mb-2 ">
+              <label>Enabled:
+                <input type="checkbox" name="enabled"
+                       th:value="${enabled}"
+                       th:field="*{enabled}"
+                />
+              </label>
+           </div>
+            <div class="text-center">
+              <input type="submit" value="Save" class="btn btn-primary btn-sm mr-2" />
+              <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm" />
+            </div>
+            <!--<div class="d-grid">
+              <button class="btn btn-primary btn-login text-uppercase fw-bold" type="submit">Update User</button>
+            </div>-->
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script type="text/javascript">
+
+  <!--Jquery script to add onclick function to cancel button that redirects window back to client list.-->
+
+  $(document).ready(function () {
+    $("#btnCancel").on("click", function () {
+      window.location = "[[@{/api/v1/users/list}]]";
+    });
+
+    $("#pass").click(function() {
+      $("#password").attr("disabled", !this.checked);
+    });
+
+  });
+</script>
+
+</body>
+</html>

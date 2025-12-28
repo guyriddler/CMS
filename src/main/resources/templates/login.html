@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6" lang="English" data-bs-theme="light">
+
+<div th:replace="~{fragments/head :: head}"></div>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-sm-9 col-md-7 col-lg-5 mx-auto">
+
+            <div th:if="${success != null}" class="alert alert-success alert-dismissible fade show" role="alert">
+                [[${success}]]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true"></span>
+                </button>
+            </div>
+            <div th:if="${param.error != null}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                [[${error}]]
+                <button type="button" class="btn-close btn-sm" data-bs-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true"></span>
+                </button>
+            </div>
+
+            <div th:if="${param.error}">
+                <p class="text-danger">[[${session.SPRING_SECURITY_LAST_EXCEPTION.message}]]</p>
+            </div>
+
+            <div class="card border-0 shadow rounded-3 my-5">
+                <div class="card-body p-4 p-sm-5">
+
+                    <h5 class="card-title text-center mb-5 fw-light fs-5">Sign In</h5>
+
+                    <form th:action="@{/api/v1/login}" method="post">
+                        <div class="form-floating mb-5 ">
+                            <input type="text" name="username" class="form-control" id="username" placeholder="Username" autofocus required />
+                            <label for="username">Username</label>
+                        </div>
+                        <div class="form-floating mb-5 ">
+                            <input type="password" name="password" class="form-control" id="password" placeholder="Password" required />
+                            <label for="password" class="control-label">Password</label>
+                        </div>
+                        <div class="d-grid">
+                            <button class="btn btn-primary btn-login text-uppercase fw-bold" type="submit">Sign In</button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script type="text/javascript">
+    setTimeout(function() {
+        $('.alert').fadeOut('fast');
+    }, 10000);
+</script>
+
+</body>
+
+</html>

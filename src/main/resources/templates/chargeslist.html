@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6" lang="English" data-bs-theme="light">
+
+<div th:replace="~{fragments/head :: head}"></div>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+
+<div class="container">
+    <h2 class="text-center">Charges</h2></br>
+
+    <div th:if="${message != null}" th:class="${'alert alert-' + flashKind + ' alert-dismissible fade show text-center message role=' + 'alert'}" >
+        [[${message}]]
+        <button type="button" class="btn-close btn-sm" data-bs-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true"></span>
+        </button>
+    </div>
+
+    <div th:if="${chargesList.size() > 0}" class="table-responsive">
+        <table class="table table-hover" >
+            <thead class="thead-light">
+            <tr>
+                <th scope="col">Cycle</th>
+                <th scope="col">Charge Code</th>
+                <th scope="col">Description</th>
+                <th scope="col">Statute</th>
+                <th scope="col">Chrg Cnt</th>
+                <th scope="col">Chrg Type</th>
+                <th scope="col">Chrg Class</th>
+                <th scope="col">Arrgn Date</th>
+                <th scope="col">Finding Date</th>
+                <th scope="col">Finding Concl</th>
+                <th scope="col">Finding Manner</th>
+                <th scope="col">Finding Div</th>
+                <th scope="col">Finding Judge</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="charge : ${chargesList}">
+                <th scope="row">[[${charge.cycle}]]</th>
+                <td>[[${charge.chargeCode}]]</td>
+                <td>[[${charge.description}]]</td>
+                <td>[[${charge.statute}]]</td>
+                <td>[[${charge.chargeCount}]]</td>
+                <td>[[${charge.chargeType}]]</td>
+                <td>[[${charge.chargeClass}]]</td>
+                <td>[[${#temporals.format(charge.arraignDate, 'MM/dd/yyy')}]]</td>
+                <td>[[${#temporals.format(charge.findingDate, 'MM/dd/yyy')}]]</td>
+                <td>[[${charge.findingConcl}]]</td>
+                <td>[[${charge.findingManner}]]</td>
+                <td>[[${charge.findingDiv}]]</td>
+                <td>[[${charge.findingJudge}]]</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:unless="${chargesList.size() > 0}">
+        <span>No records found!</span>
+    </div>
+
+    <!-- Navigation control using Spring Boot paging, bootstrap and Thymeleaf Template features -->
+
+    <nav aria-label="Pagination" th:if="${totalPages > 0}" style="padding-top: 10px">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${currentPage == 1} ? 'disabled'">
+                <a th:replace="~{fragments/paging3 :: paging(1, '<<', 'First Page')}"></a>
+            </li>
+            <li class="page-item font-weight-bold" th:classappend="${currentPage == 1} ? 'disabled'">
+                <a th:replace="~{fragments/paging3 :: paging(${currentPage - 1}, 'Prev', 'Previous Page')}"></a>
+            </li>
+            <li class="page-item disabled" th:if="${currentPage - 2 > 1}">
+                <a class="page-link" href="#">...</a>
+            </li>
+            <li class="page-item" th:classappend="${page == currentPage} ? 'active'"
+                th:each="page : ${#numbers.sequence(currentPage > 2 ? currentPage - 2 : 1, currentPage + 2 < totalPages ? currentPage + 2 : totalPages)}">
+                <a th:replace="~{fragments/paging3 :: paging(${page}, ${page}, 'Page ' + ${page})}"></a>
+            </li>
+            <li class="page-item disabled" th:if="${currentPage + 2 < totalPages}">
+                <a class="page-link" href="#">...</a>
+            </li>
+            <li class="page-item font-weight-bold" th:classappend="${currentPage == totalPages} ? 'disabled'">
+                <a th:replace="~{fragments/paging3 :: paging(${currentPage + 1},'Next', 'Next Page')}"></a>
+            </li>
+            <li class="page-item" th:classappend="${currentPage == totalPages} ? 'disabled'">
+                <a th:replace="~{fragments/paging3 :: paging(${totalPages}, '>>', 'Last Page')}"></a>
+            </li>
+        </ul>
+    </nav>
+</div>
+
+
+
+<!-- Modal popup to confirm whether record should be deleted or not. -->
+
+<div class="modal fade text-center" id="confirmModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title">Delete Confirmation</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <span id="confirmText"></span>
+                <div><b>Note:</b> All referrals for client will be deleted as well!</div>
+            </div>
+
+            <div class="modal-footer">
+                <a type="button" id="yesBtn" class="btn btn-danger">Yes</a>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script type="text/javascript">
+    //Javascript to handle modal form confirming delete
+    $(document).ready(function () {
+        $(".btn-delete").on("click", function (e) {
+            e.preventDefault();
+            let link = $(this);
+
+            let clientID = link.attr("clientID");
+
+            $("#yesBtn").attr("href", link.attr("href"));
+            $("#confirmText").html("Do you want to delete the client \<strong\>" + clientID + "\<\/strong\>?");
+            $("#confirmModal").modal();
+        });
+
+        //Handle cancel button event
+        $("#btnClear").on("click", function (e) {
+            e.preventDefault();
+            $("#keyword").text("");
+            window.location = "[[@{/api/v1/clients/list}]]";
+        });
+    });
+    //Handle changing page display size 3, 6. or 9
+    function changePageSize() {
+        $("#searchForm").submit();
+    }
+
+</script>
+
+<script th:inline="javascript">
+    function startLoading(button, client) {
+        //JS to handle bootstrap spinner after clicking on report button
+        const clientID = client;
+        const spinner = button.querySelector('.spinner-border');
+        const pdfIcon = button.querySelector("i");
+        spinner.classList.remove('d-none'); // Show spinner
+        pdfIcon.classList.add('d-none'); // Hide Icon <i> control
+        button.disabled = true; // Disable button to prevent multiple clicks
+        var baseUrl = /*[[@{/api/v1/clients/report/}]]*/ '';
+        window.location = baseUrl + encodeURIComponent(clientID);
+
+        // Simulate a task with a delay (e.g., 5 seconds)
+        setTimeout(() => {
+            spinner.classList.add('d-none'); // Hide spinner
+            button.disabled = false; // Re-enable button
+            pdfIcon.classList.remove('d-none'); // Show Icon <i> control
+            //alert('Report Complete!');
+        }, 5000);
+
+    }
+</script>
+
+<script type="text/javascript">
+    setTimeout(function() {
+        $('.alert').fadeOut('fast');
+    }, 10000);
+</script>
+
+</body>
+
+</html>

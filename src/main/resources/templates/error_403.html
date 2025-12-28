@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6" lang="English" data-bs-theme="light">
+
+<div th:replace="~{fragments/head :: head}"></div>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container py-4">
+  <div class="row">
+    <div class="col-sm-9 col-md-7 col-lg-5 mx-auto">
+      <div class="card border-0 shadow rounded-3 my-5">
+        <div class="card-body p-4 p-sm-5">
+
+          <h1>Error</h1>
+          <p>Status Code: 403</p>
+          <p>Timestamp: <span th:text="${#dates.format(#dates.createNow(), 'dd MMM yyyy HH:mm')}">Unknown</span></p>
+          <p>Error Message: <span style="color: red;">Forbidden</span></p>
+          <p>Description: <span style="font-weight: bold;">You do not have access to this resource!</span></p>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

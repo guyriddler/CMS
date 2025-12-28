@@ -1,0 +1,9 @@
+<a th:fragment="paging(pageNum, label, tooltip)" class="page-link"
+   th:href="@{'/api/v1/names/list?' + ${first!=null && first!=''? 'first=' + first + '&' : ''}
+   + ${last!=null && last!=''? 'last=' + last + '&' : ''}
+   + ${middle!=null && middle!=''? 'middle=' + middle + '&' : ''}
+   + ${caseno!=null && caseno!=''? 'caseno=' + caseno + '&' : ''}
+    + 'page=' + ${pageNum} + '&size=' + ${pageSize}}"
+   th:title="${tooltip}" rel="tooltip">
+    [[${label}]]
+</a>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6" lang="English" data-bs-theme="light">
+
+
+<div th:replace="~{fragments/head :: head}"></div>
+
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container mt-3">
+        <h2 class="text-center">Case Information</h2><br>
+
+    <form  th:object="${casefile}" style="max-width: 900px; margin: 0 auto">
+
+                            <div class="row">
+                                <div class="col-sm-3 mb-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="caseNumber">Case Number</label>
+                                        <input type="text" th:field="*{caseno}" class="form-control form-control-sm shadow-sm" id="caseNumber" maxlength="30" size="30" readonly />
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4 mb-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="caseType">Case Type</label>
+                                        <input type="text" th:value="${caseTypeValue}" class="form-control form-control-sm shadow-sm" id="caseType" maxlength="40" size="40" readonly />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-3 mb-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="lastName">Defendant's Last Name</label>
+                                        <input type="text" th:field="*{nameLast}" class="form-control form-control-sm shadow-sm" id="lastName" maxlength="15" size="15" readonly />
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-3 mb-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="firstName">Defendant's First Name</label>
+                                        <input type="text" th:field="*{nameFirst}" class="form-control form-control-sm shadow-sm" id="firstName" maxlength="15" size="15" readonly />
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-3 mb-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="middleName">Defendant's Mid. Name</label>
+                                        <input type="text" th:field="*{nameMiddle}" class="form-control form-control-sm shadow-sm" id="middleName" maxlength="15" size="15" readonly />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-2 mb-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="race">Race</label>
+                                        <input type="text" th:field="*{race}" class="form-control form-control-sm shadow-sm" id="race" maxlength="50" size="50" readonly />
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-2 mb-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="sex">Sex</label>
+                                        <input type="text" th:field="*{sex}" class="form-control form-control-sm shadow-sm" id="sex" maxlength="40" size="40" readonly />
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-2 mb-1">
+                                    <div class="form-group">
+                                        <label class="form-label" for="dob">DOB</label>
+                                        <input type="text" th:field="*{dob}" class="form-control form-control-sm shadow-sm" id="dob" maxlength="2" size="2" readonly />
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-2 mb-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="ssn">SSN</label>
+                                        <input type="text" th:field="*{ssn}" class="form-control form-control-sm shadow-sm" id="ssn" maxlength="10" size="1o" readonly />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-4 mb-1">
+                                    <div class="form-group">
+                                        <label class="form-label" for="streetAddress">Street Address</label>
+                                        <input type="text" th:field="*{address}" class="form-control form-control-sm shadow-sm" id="streetAddress" maxlength="30" size="30" readonly />
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-3 mb-1">
+                                    <div class="form-group">
+                                        <label class="form-label" for="city">City</label>
+                                        <input type="text" th:field="*{city}" class="form-control form-control-sm shadow-sm" id="city" maxlength="40" size="40" readonly />
+                                    </div>
+                                </div>
+
+
+                                <div class="col-sm-1 mb-1">
+                                    <div class="form-group">
+                                        <label class="form-label" for="state">State</label>
+                                        <input type="text" th:field="*{state}" class="form-control form-control-sm shadow-sm" id="state" maxlength="15" size="15" readonly />
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-2 mb-1">
+                                    <div class="form-group">
+                                        <label class="form-label" for="zip">Zip</label>
+                                        <input type="text" th:field="*{zipcode}" class="form-control form-control-sm shadow-sm" id="zip" maxlength="15" size="15" readonly />
+                                    </div>
+                                </div>
+                            </div>
+
+        <hr class="hr hr-blurry" />
+
+                             <div class="row">
+                                <div class="col-sm-2 mb-1">
+                                    <div class="form-group">
+                                        <label class="form-label" for="classStatus">Case Status</label>
+                                        <input type="text" th:field="*{caseStatus}" class="form-control form-control-sm shadow-sm" id="classStatus" maxlength="15" size="15" readonly />
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-2 mb-1">
+                                    <div class="form-group">
+                                        <label class="form-label" for="defStatus">Def. Status</label>
+                                        <input type="text" th:field="*{deftStatus}" class="form-control form-control-sm shadow-sm" id="defStatus" maxlength="50" size="50" readonly />
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-2 mb-1">
+                                    <div class="form-group">
+                                        <label class="form-label" for="caseFiled">Case Filed</label>
+                                        <input type="text" th:field="*{dateFiled}" class="form-control form-control-sm shadow-sm" id="caseFiled" maxlength="40" size="40" readonly />
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-2 mb-1">
+                                    <div class="form-group">
+                                        <label class="form-label" for="offenseDate">Offense Date</label>
+                                        <input type="text" th:field="*{offenseDate}" class="form-control form-control-sm shadow-sm" id="offenseDate" maxlength="2" size="2" readonly />
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+
+        <div class="text-center">
+            <a class="btn btn-primary mt-3 me-5"
+               th:href="@{/api/v1/minutes/(caseno=*{#strings.trim(caseno)})}">
+                Minutes
+            </a>
+            <a class="btn btn-primary mt-3"
+               th:href="@{/api/v1/charges/(caseno=*{#strings.trim(caseno)})}">
+                Charges</a>
+        </div>
+    </form>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script type="text/javascript">
+
+    <!--Jquery script to add onclick function to cancel button that redirects window back to client list.-->
+
+    $(document).ready(function () {
+        $("#btnCancel").on("click", function () {
+            window.location = "[[@{/api/v1/clients/list}]]";
+        });
+    });
+</script>
+
+<!--<script type="text/javascript">
+    $(document).ready(function(){
+        $(".nav-tabs a").click(function(){
+            $(this).tab('show');
+        });
+        $('.nav-tabs a').on('shown.bs.tab', function(event){
+            var x = $(event.target).text();
+            var y = $(event.relatedTarget).text();
+            $(".act span").text(x);
+            $(".prev span").text(y);
+        });
+    });
+</script>-->
+
+<script type="text/javascript">
+
+    <!--Jquery script to remove default text string from select elements before submit. -->
+
+    $(document).ready(function() {
+        $('form').submit(function(event) {
+
+            event.preventDefault();
+
+            $(this).find('select').each(function () {
+                if ($(this).val() === "-----Make Selection-----") {
+                    console.log($(this)[0].defaultValue);
+                    $(this).val(null);
+                }
+            });
+            this.submit();
+        });
+    });
+
+</script>
+</body>
+
+</html>
