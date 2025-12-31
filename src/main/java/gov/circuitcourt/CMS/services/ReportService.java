@@ -36,6 +36,8 @@ public class ReportService {
         // Prepare parameters
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("NAME_ID", clientID);
+        parameters.put("SUBREPORT_DIR",
+                getClass().getResource("/reports/").toString());
 
         // Create a data source from the database
         Connection connection = DataSourceUtils.getConnection(dataSource);

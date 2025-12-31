@@ -11,6 +11,7 @@
 	<groupId>gov.circuitcourt</groupId>
 	<artifactId>CMS</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
+	<packaging>war</packaging>
 	<name>CMS</name>
 	<description>Lookup Data from Old Case Management System</description>
 	<url/>
@@ -110,6 +111,11 @@
 			<groupId>net.sf.jasperreports</groupId>
 			<artifactId>jasperreports-fonts</artifactId>
 			<version>7.0.1</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-tomcat</artifactId>
+			<scope>provided</scope>
 		</dependency>
 	</dependencies>
 
